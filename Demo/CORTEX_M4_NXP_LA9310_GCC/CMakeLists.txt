@@ -29,6 +29,7 @@ set(CMAKE_COMPILE_WARNING_AS_ERROR ON)
 # CURRENT DIRECTORY
 SET(ProjDirPath ${CMAKE_CURRENT_SOURCE_DIR})
 SET(LA9310_COMMON_HEADERS ${ProjDirPath}/../../common_headers)
+SET(LIMESUITENG ${ProjDirPath}/../../../LimeSuiteNG)
 
 # RELEASE LINK FILE
 if(TURN_ON_STANDALONE_MODE)
@@ -49,6 +50,17 @@ SET(CMAKE_EXE_LINKER_FLAGS_RELEASE "${CMAKE_EXE_LINKER_FLAGS_RELEASE} -g  -mcpu=
 # ASM MACRO
 SET(CMAKE_ASM_FLAGS_DEBUG "${CMAKE_ASM_FLAGS_DEBUG}  -D__DEBUG")
 
+# Reference clock setup
+SET(EXT_REF_CLK "0" CACHE STRING "External reference clock frequency")
+if (${EXT_REF_CLK})
+    add_compile_definitions(EXT_REF_CLK_FREQ=${EXT_REF_CLK})
+    message(STATUS "Use external reference clock: ${EXT_REF_CLK}")
+endif()
+
+SET(LA9310_SYS_CLK_FREQ "61440000" CACHE STRING "LA9310 post init system clock frequency")
+add_compile_definitions(LA9310_SYS_CLK_FREQ=${LA9310_SYS_CLK_FREQ})
+message(STATUS "LA9310 system clock: ${LA9310_SYS_CLK_FREQ}")
+
 #Enable/Disable command line
 if(SDR_DFE)
 	SET(LA9310_1SEC_PPS ON)
@@ -63,6 +75,9 @@ endif()
 if(BOARD_SEEVE)
 	SET(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE}  -DSEEVE")
 endif()
+if(BOARD_LIME_SDR_MICRO)
+	SET(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE}  -DLIME_SDR_MICRO")
+endif()
 
 # Enable/Disable RFIC driver
 if(SDR_DFE)
@@ -70,6 +85,11 @@ if(SDR_DFE)
 else()
 	SET(RFIC ON)
 endif()
+if(BOARD_LIME_SDR_MICRO)
+        SET(RFIC OFF)
+	SET(LA9310_TURN_ON_COMMAND_LINE OFF)
+endif()
+
 
 # C MACRO
 if(LA9310_TURN_ON_COMMAND_LINE)
@@ -121,6 +141,7 @@ endif()
     INCLUDE_DIRECTORIES(${ProjDirPath}/sw_cmd_engine)
     INCLUDE_DIRECTORIES(${LA9310_COMMON_HEADERS}/)
     INCLUDE_DIRECTORIES(${ProjDirPath}/utils/)
+    INCLUDE_DIRECTORIES(${ProjDirPath}/)
 if(LA9310_TURN_ON_COMMAND_LINE)
     INCLUDE_DIRECTORIES(${ProjDirPath}/utils/FreeRTOS-Plus-CLI/)
 endif()
@@ -128,7 +149,11 @@ if(RFIC)
     INCLUDE_DIRECTORIES(${ProjDirPath}/drivers/rfic/)
 endif()
     INCLUDE_DIRECTORIES(${ProjDirPath}/drivers/dcs)
-
+if(BOARD_LIME_SDR_MICRO)
+    INCLUDE_DIRECTORIES(${LIMESUITENG}/embedded/include/)
+    INCLUDE_DIRECTORIES(${LIMESUITENG}/embedded/)
+endif()
+ 
 if(TURN_ON_STANDALONE_MODE)
 SET(LA9310_SOURCES
     "${ProjDirPath}/../../FreeRTOS-Kernel/portable/GCC/ARM_CM4/port.c"
@@ -254,6 +279,18 @@ if(RFIC)
         "${ProjDirPath}/drivers/rfic/rfic_cmd.c"
         "${ProjDirPath}/drivers/rfic/rfic_dac.c"
 	"${ProjDirPath}/sdr_rf_ctrl.c"
+        )
+endif()
+
+if(BOARD_LIME_SDR_MICRO)
+	    SET(LA9310_SOURCES ${LA9310_SOURCES}
+        "${ProjDirPath}/limesdr_micro/limesdr_micro_init.c"
+	"${ProjDirPath}/limesdr_micro/limesdr_commands.c"
+	"${ProjDirPath}/limesdr_micro/eeprom.c"
+	"${LIMESUITENG}/embedded/lms7002m/lms7002m.c"
+	"${LIMESUITENG}/embedded/lms7002m/spi.c"
+	"${LIMESUITENG}/embedded/lms7002m/spi_batch.c"
+	"${LIMESUITENG}/embedded/lms7002m/privates.c"
         )
 endif()
 

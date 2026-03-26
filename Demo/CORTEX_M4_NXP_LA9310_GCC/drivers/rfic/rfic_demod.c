@@ -3,6 +3,7 @@
  * Copyright 2021 NXP
  */
 #include "rfic_demod.h"
+#include "debug_console.h"
 
 int32_t RficDemodWriteReg( RficDevice_t *pRficDev, uint8_t addr, uint8_t data )
 {

@@ -117,6 +117,7 @@ BaseType_t iRficInit( struct la9310_info *pLa9310Info )
 
     /* Initialize DSPI instance */
     pRficDev->pDspiHandle = pxDspiInit( (( 1 << DSPI_CS3 ) | ( 1 << DSPI_CS0 )),
+		    			DSPI_INPUT_CLK_FREQUENCY,
 					RF_DSPI_MAX_CLK );
 
     pRficDev->iq_phys_addr = IN_32(&pHif->iq_phys_addr);

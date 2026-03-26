@@ -6,6 +6,7 @@
 #include "rfic_synth.h"
 #include "rfic_max2870_synth.h"
 #include "math.h"
+#include "debug_console.h"
 
 /* Default freq is 751 MHz */
 uint32_t Rficmax2870InitReg_u[ ] = {

@@ -4,6 +4,7 @@
  */
 #include "rfic_synth.h"
 #include "rfic_lmx2582_synth.h"
+#include "debug_console.h"
 
 /* Default freq is 751 MHz */
 uint32_t RficSynthInitReg_u[ ] = {

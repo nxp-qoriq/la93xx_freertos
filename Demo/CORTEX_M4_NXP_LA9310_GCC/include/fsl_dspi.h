@@ -4,8 +4,8 @@
  * Copyright 2019-2021 NXP
  *
  */
-#ifndef _DSPI_H_
-#define _DSPI_H_
+#ifndef LA9310_DSPI_H
+#define LA9310_DSPI_H
 
 /**
  * @file        fsl_dspi.h
@@ -14,10 +14,9 @@
  * @{
  */
 
-#include <types.h>
+#include <stdint.h>
 #include <bit.h>
-#include "common.h"
-#include "la9310.h"
+#include "immap.h"
 
 #define ARRAY_SIZE( x )    ( sizeof( x ) / sizeof( ( x )[ 0 ] ) )
 
@@ -49,7 +48,7 @@ typedef enum DspiOps
  *
  * @return the DSPI instance structure or, NULL otherwise
  */
-struct LA931xDspiInstance * pxDspiInit( uint8_t ucCsMask, uint32_t ulClk );
+struct LA931xDspiInstance * pxDspiInit( uint8_t ucCsMask, uint32_t ulspi_input_clk_frequency, uint32_t ulClk );
 
 void vDspiExit();
 
@@ -84,10 +83,12 @@ int32_t lDspiPop( struct LA931xDspiInstance * pxDspiHandle,
 /**
  * @brief Movandi function to read the register value.
  * @param[in]  xDspiHandle DSPI handler
+ * @param[in]  ulspi_input_clk_frequency system clock frequency
  * @param[in]  ulSpeed clock Speed
  * @return  does not return anything its a void
  */
 void vDspiClkSet( struct LA931xDspiInstance * xDspiHandle,
+                  uint32_t ulspi_input_clk_frequency,
                   uint32_t ulSpeed );
 
 #define DSPI_ENABLE_22MHZ             0
@@ -318,4 +319,4 @@ struct LA931xDspiInstance
 
 /** @} */
 
-#endif /*DSPI_H*/
+#endif

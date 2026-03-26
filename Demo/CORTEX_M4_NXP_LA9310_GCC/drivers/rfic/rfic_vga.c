@@ -3,6 +3,7 @@
  * Copyright 2021-2022 NXP
  */
 #include "rfic_vga.h"
+#include "debug_console.h"
 
 uint16_t RficVgaGainTable[61][2] = {
 				{0, 0},       {807, 0},     {925, 0},     {1022, 0},    {1101, 0},
