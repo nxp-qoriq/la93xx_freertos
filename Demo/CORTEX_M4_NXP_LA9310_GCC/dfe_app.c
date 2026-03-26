@@ -2132,6 +2132,8 @@ int vDFEInit(void)
 	struct la9310_hif * pxHif = pLa9310Info->pHif;
 	int ret = 0;
 
+	 PRINTF("vDFEInit\r\n");
+
 	/* set ver field in HIF */
 	pxHif->ver = CM4_DFE_SW_VER;
 

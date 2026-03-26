@@ -108,6 +108,12 @@ if [ -n "$file_name" ];then
 	build_flags=" -DFILE_NAME=$file_name $build_flags"
 fi
 
+if [ "$LA9310_HOST_SW_UAPI" == "" ]; then
+       echo "need to define LA9310_HOST_SW_UAPI"
+       exit 0
+fi
+build_flags=" -DLA9310_HOST_SW_UAPI=$LA9310_HOST_SW_UAPI $build_flags"
+
 echo "#######################################################################################################################"
 echo "Building FreeRTOS Image for target_model=$target_model, log_level=$log_level build_variant=$build_variant boot_mode=$boot_mode features=$features#"
 echo "build_flags=$build_flags"
