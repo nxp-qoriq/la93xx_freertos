@@ -1,5 +1,9 @@
 /* SPDX-License-Identifier: BSD-3-Clause */
 
+/*
+ * Copyright 2026 NXP
+ */
+
 #include "FreeRTOS.h"
 #include <semphr.h>
 
@@ -53,7 +57,7 @@ void SetXODAC(uint16_t value)
     int bytesWritten = iLa9310_I2C_Write(LA9310_FSL_I2C1, 0x4C, 0x30, LA9310_I2C_DEV_OFFSET_LEN_1_BYTE, buffer, 2);
     if (bytesWritten != 2)
     {
-        log_err("Failed to write XODAC(%d)\n", value);
+        log_err("Failed to write XODAC(%d) bytesWritten %d\n", value, bytesWritten);
     }
     else
     {
@@ -138,6 +142,79 @@ static lime_Result ConfigureReferenceClock(uint32_t clk_hz, bool external)
         lms7002m_set_frequency_cgen(rfsoc, currentCGEN_Hz);
     }
     return status;
+}
+
+int set_lms7002m_tx_ch_set(const uint32_t channel,uint32_t freq_Hz)
+{
+    int ret = 0;
+    uint64_t actualRate = 0;
+
+    PRINTF("(rfsoc 0x%08x)set_lms7002m_tx_ch_set %llu Hz\n",rfsoc,freq_Hz);
+    ret=lms7002m_set_active_channel(rfsoc, LMS7002M_CHANNEL_A);
+    if(ret) {
+        PRINTF(" lms7002m_set_active_channel failed ret %d\n",ret);
+        goto out;
+    }
+
+    ret=lms7002m_enable_channel(rfsoc, 1, LMS7002M_CHANNEL_A, 1);
+    if(ret) {
+        PRINTF(" lms7002m_enable_channel failed ret %d\n",ret);
+        goto out;
+    }
+    PRINTF("(rfsoc 0x%08x)set_lms7002m_tx_ch_set %llu Hz\n",rfsoc,freq_Hz);
+
+    ret = lms7002m_set_frequency_sx(rfsoc, 1, (uint64_t)freq_Hz);
+    if(ret) {
+        PRINTF(" lms7002m_set_frequency_sx failed ret %d\n",ret);
+        goto out;
+    }
+
+    actualRate = lms7002m_get_frequency_sx(rfsoc, 1);
+    PRINTF("TX LO freq %llu Hz\n", actualRate);
+
+    if(freq_Hz < 1500000) {
+        lms7002m_set_band_trf(rfsoc, 2);
+     } else {
+        lms7002m_set_band_trf(rfsoc, 1);
+     }
+
+out:
+    return ret;
+
+}
+
+int set_lms7002m_rx_ch_set(const uint32_t channel,uint32_t freq_Hz)
+{
+    int ret = 0;
+    uint64_t actualRate = 0;
+
+    PRINTF("set_lms7002m_rx_ch_set %d: %llu Hz\n",channel,freq_Hz);
+    lms7002m_set_active_channel(rfsoc, channel);
+    if(freq_Hz <= 60000) {
+        lms7002m_set_path_rfe(rfsoc, LMS7002M_PATH_RFE_LNAL);
+    } else if(freq_Hz <= 1400000) {
+        lms7002m_set_path_rfe(rfsoc, LMS7002M_PATH_RFE_LNAW);
+    } else {
+        lms7002m_set_path_rfe(rfsoc, LMS7002M_PATH_RFE_LNAH);
+    }
+
+    if(freq_Hz < 30000) {
+        freq_Hz = 30000;
+    }
+
+    ret = lms7002m_set_frequency_sx(rfsoc, false,(uint64_t)freq_Hz);
+    if(ret) {
+        PRINTF("Tuning failed!\n");
+        goto out;
+    }
+
+    actualRate = lms7002m_get_frequency_sx(rfsoc, false);
+    PRINTF("RX LO freq %llu Hz\n", actualRate);
+
+    lms7002m_set_rx_lpf(rfsoc, 160000000);
+
+out:
+    return ret;
 }
 
 

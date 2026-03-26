@@ -55,6 +55,8 @@ SET(EXT_REF_CLK "0" CACHE STRING "External reference clock frequency")
 if (${EXT_REF_CLK})
     add_compile_definitions(EXT_REF_CLK_FREQ=${EXT_REF_CLK})
     message(STATUS "Use external reference clock: ${EXT_REF_CLK}")
+else()
+    message(STATUS "external reference clock: disabled")
 endif()
 
 SET(LA9310_SYS_CLK_FREQ "61440000" CACHE STRING "LA9310 post init system clock frequency")
