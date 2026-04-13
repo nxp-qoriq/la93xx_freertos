@@ -148,8 +148,10 @@ int set_lms7002m_tx_ch_set(const uint32_t channel,uint32_t freq_Hz)
 {
     int ret = 0;
     uint64_t actualRate = 0;
+    const uint8_t i2c_expander_address = 0x20;
+    uint8_t value = 0;
 
-    PRINTF("(rfsoc 0x%08x)set_lms7002m_tx_ch_set %llu Hz\n",rfsoc,freq_Hz);
+    PRINTF("(rfsoc 0x%08x)set_lms7002m_tx_ch_set %d: %llu Hz\n",rfsoc,LMS7002M_CHANNEL_A,freq_Hz);
     ret=lms7002m_set_active_channel(rfsoc, LMS7002M_CHANNEL_A);
     if(ret) {
         PRINTF(" lms7002m_set_active_channel failed ret %d\n",ret);
@@ -170,14 +172,22 @@ int set_lms7002m_tx_ch_set(const uint32_t channel,uint32_t freq_Hz)
     }
 
     actualRate = lms7002m_get_frequency_sx(rfsoc, 1);
-    PRINTF("TX LO freq %llu Hz\n", actualRate);
+    PRINTF("TX LO freq %u Hz\n", (uint32_t)actualRate);
 
-    if(freq_Hz < 1500000) {
-        lms7002m_set_band_trf(rfsoc, 2);
-     } else {
+    iLa9310_I2C_Read(LA9310_FSL_I2C1, i2c_expander_address, 0x19, LA9310_I2C_DEV_OFFSET_LEN_1_BYTE, &value, 1);
+    PRINTF("i2c_expander i2c old value 0x%02x\n",value);
+    value &= ~(1 << 1); // clear TX_SW
+    if(freq_Hz > 1900000000) {
+        PRINTF(" lms7002m_set_band_trf(1)\n");
         lms7002m_set_band_trf(rfsoc, 1);
+        value |= (1 << 1); // set TX_SW, Band1
+     } else {
+        PRINTF(" lms7002m_set_band_trfr(2)\n");
+        lms7002m_set_band_trf(rfsoc, 2);
+        value |= (0 << 1); // set TX_SW, Band2
      }
-
+     PRINTF("i2c_expander new value 0x%02x\n",value);
+     iLa9310_I2C_Write(LA9310_FSL_I2C1, i2c_expander_address, 0x19, LA9310_I2C_DEV_OFFSET_LEN_1_BYTE, &value, 1);
 out:
     return ret;
 
@@ -215,6 +225,44 @@ int set_lms7002m_rx_ch_set(const uint32_t channel,uint32_t freq_Hz)
 
 out:
     return ret;
+}
+
+int set_lms7002m_tx_ch_set_gain(const uint32_t channel,int32_t value)
+{
+    int ret = 0;
+    struct lms7002m_decibel old,gain_db;
+
+    gain_db.data=value*(1<<16);
+    old=lms7002m_get_trfpad_db(rfsoc , LMS7002M_CHANNEL_A);
+    PRINTF("(rfsoc 0x%08x)lms7002m_set_trfpad_db %d -> %d db\n",rfsoc,old.data>>16,value);
+    ret=lms7002m_set_trfpad_db(rfsoc, gain_db , LMS7002M_CHANNEL_A);
+    if(ret) {
+        PRINTF(" lms7002m_set_trfpad_db failed ret %d\n",ret);
+        goto out;
+    }
+
+out:
+    return ret;
+
+}
+
+int set_lms7002m_rx_ch_set_gain(const uint32_t channel,int32_t value)
+{
+    int ret = 0;
+    struct lms7002m_decibel old,gain_db;
+
+    gain_db.data=value*(1<<16);
+    old=lms7002m_get_rfelna_db(rfsoc,channel);
+    PRINTF("(rfsoc 0x%08x)lms7002m_set_rfelna_db %d -> %d db\n",rfsoc,old.data>>16,value);
+    ret=lms7002m_set_rfelna_db(rfsoc, gain_db , channel);
+    if(ret) {
+        PRINTF(" lms7002m_set_trfpad_db failed ret %d\n",ret);
+        goto out;
+    }
+
+out:
+    return ret;
+
 }
 
 

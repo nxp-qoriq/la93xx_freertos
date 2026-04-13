@@ -2056,16 +2056,26 @@ static void prvProcessRx(struct dfe_msg *msg)
 		vTddApplySfnSlotUpdate(1, msg->payload[0], msg->payload[1]);
 		break;
 #ifdef LIME_SDR_MICRO
-        case DFE_LMS7002M_TX_CH_SET:
-                set_lms7002m_tx_ch_set(msg->payload[0], /* tlms7002m_channel */
-                                       msg->payload[1]  /* freq_Hz */
-                                        );
-        break;
-        case DFE_LMS7002M_RX_CH_SET:
-                set_lms7002m_rx_ch_set(msg->payload[0], /* lms7002m_channel */
-                                       msg->payload[1]  /* freq_Hz */
-                                        );
-        break;
+	case DFE_LMS7002M_TX_CH_SET:
+		set_lms7002m_tx_ch_set(msg->payload[0], /* tlms7002m_channel */
+		msg->payload[1]  /* freq_Hz */
+		);
+	break;
+	case DFE_LMS7002M_RX_CH_SET:
+		set_lms7002m_rx_ch_set(msg->payload[0], /* lms7002m_channel */
+		msg->payload[1]  /* freq_Hz */
+		);
+	break;
+	case DFE_LMS7002M_TX_CH_SET_GAIN:
+		set_lms7002m_tx_ch_set_gain(msg->payload[0], /* tlms7002m_channel */
+		msg->payload[1]  /* gain_db */
+		);
+	break;
+	case DFE_LMS7002M_RX_CH_SET_GAIN:
+		set_lms7002m_rx_ch_set_gain(msg->payload[0], /* lms7002m_channel */
+		msg->payload[1]  /* gain_db */
+		);
+	break;
 #endif
 	default:
 		prvSendMsgToHost(msg->type, DFE_INVALID_COMMAND, 0);

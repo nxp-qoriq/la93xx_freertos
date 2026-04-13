@@ -52,6 +52,8 @@ enum dfe_host_to_modem_msg_type {
 	/* LimeSDR_micro */
         DFE_LMS7002M_TX_CH_SET,
         DFE_LMS7002M_RX_CH_SET,
+        DFE_LMS7002M_TX_CH_SET_GAIN,
+        DFE_LMS7002M_RX_CH_SET_GAIN,
  };
 
 enum dfe_modem_to_host_msg_type {
