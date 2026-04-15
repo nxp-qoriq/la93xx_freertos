@@ -1,0 +1,467 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2026-04-15T07:16:29Z",
+    "creators": [
+      "Organization: NXP"
+    ],
+    "licenseListVersion": "3.26"
+  },
+  "name": "freertos-kernel-la12xx-sdk4.0-la9310",
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://nxp.com/spdx/cf189605-a55e-463d-a813-a0baeb7edd15",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15",
+      "name": "freertos-kernel",
+      "versionInfo": "la12xx-sdk4.0-la9310",
+      "licenseConcluded": "(MIT)",
+      "licenseDeclared": "(MIT)",
+      "downloadLocation": "https://github.com/nxp-mcuxpresso/freertos-kernel",
+      "originator": "Organization: NXP",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---58cebb0a-bece-4b30-adf5-6a531f75b152",
+      "name": "butok/FNET",
+      "versionInfo": "v3.0.0",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: butok",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "9e00d186-e4e7-4c5e-8255-3d2057fc4eaf",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/butok/fnet@v3.0.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---0e4c0696-d924-41fa-9726-32d7992d73fa",
+      "name": "cui-llama.rn",
+      "versionInfo": "1.4.3",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "homepage": "https://github.com/Vali-98/cui-llama.rn#readme",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: npmjs",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "10599a9c-d530-45e4-a588-f34e8dfe8a31",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/cui-llama.rn@1.4.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---4588fca3-ac7b-4392-8a89-9459254012d8",
+      "name": "DPDK",
+      "versionInfo": "v25.03-rc1",
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "homepage": "https://www.dpdk.org",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: dpdk",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "8b09dca8-80ee-4567-beba-4c65f085f652",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:dpdk:data_plane_development_kit:25.03:rc1:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:dpdk:dpdk:25.03:rc1:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:o:dpdk:dpdk:25.03:rc1:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/dpdk/dpdk@v25.03-rc1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---2000e09f-c84e-41a8-bd58-1bf5281db941",
+      "name": "esp-idf",
+      "versionInfo": "v5.0-dev",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "homepage": "https://github.com/espressif/esp-idf",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: espressif",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "ba6d004f-a8b3-4375-89ed-e8d236324da2",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:espressif:esp-idf:5.0:dev:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:espressif:esp8266_nonos_sdk:5.0:dev:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:espressif:esp_idf:5.0:dev:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/espressif/esp-idf@v5.0-dev",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---a71fd9aa-79db-485e-885b-bd3f08e58fa5",
+      "name": "esp-idf",
+      "versionInfo": "v5.4-dev",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "homepage": "https://github.com/espressif/esp-idf",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: espressif",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "00268bf3-e5ff-4c7d-b53f-b21efbc51641",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:espressif:esp-idf:5.4:dev:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:espressif:esp8266_nonos_sdk:5.4:dev:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:espressif:esp_idf:5.4:dev:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/espressif/esp-idf@v5.4-dev",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---44f90c2d-641e-4bf2-87a6-2d0fc5159368",
+      "name": "FreeRTOS Real Time Kernel",
+      "versionInfo": "V10.2.0",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "homepage": "https://sourceforge.net/projects/freertos",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: freertos",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "376b4760-8b23-406f-8c1b-1ffc40c8a524",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:amazon:aws-freertos-kernel:10.2.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:amazon:freertos:10.2.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:o:amazon:freertos:10.2.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:o:amazon:freertos:10.2.0:*:*:*:-:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:o:amazon:freertos\\+fat:10.2.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/freertos/freertos-kernel@V10.2.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---e0b961ec-f75d-4c41-a324-ce5125d4cb86",
+      "name": "FreeRTOS Real Time Kernel",
+      "versionInfo": "V10.5.1",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "homepage": "https://sourceforge.net/projects/freertos",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: freertos",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "00b86f7c-fcf7-4b80-b5e8-6b8e6b10e933",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:amazon:aws-freertos-kernel:10.5.1:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:amazon:freertos:10.5.1:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:o:amazon:freertos:10.5.1:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/freertos/freertos-kernel@V10.5.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---7d3f151d-d699-4a28-b134-fdaa86877a7f",
+      "name": "FreeRTOS Real Time Kernel",
+      "versionInfo": "V10.6.0",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "homepage": "https://sourceforge.net/projects/freertos",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: freertos",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "2263ce1e-c431-40e0-b787-92d4161dc7f4",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:amazon:aws-freertos-kernel:10.6.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:amazon:freertos:10.6.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:o:amazon:freertos:10.6.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/freertos/freertos-kernel@V10.6.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---4b022186-32e7-42a5-99d2-9ea5a9302666",
+      "name": "FreeRTOS Real Time Kernel",
+      "versionInfo": "V9.0.0-rc2",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "homepage": "https://sourceforge.net/projects/freertos",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: freertos",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "4dd8451a-9b78-404c-866a-bda31417b954",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:amazon:aws-freertos-kernel:9.0.0:rc2:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:amazon:freertos:9.0.0:rc2:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:o:amazon:freertos:9.0.0:rc2:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/freertos/freertos-kernel@V9.0.0-rc2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---17b59419-d920-4047-9c1f-0c2715da50e9",
+      "name": "google/x-amber",
+      "versionInfo": "20200826-snapshot-351e5e9b",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: google",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "c1bf57bb-4770-4815-948b-804a5857e31c",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/google/x-amber@351e5e9b4f66d5d4099c7ad92072b3ceaf7b11a4",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---228967cb-ef3a-48fa-aa67-f327be627d05",
+      "name": "LiteOS",
+      "versionInfo": "tag_LiteOS_V200R001C50B021_20180629",
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "homepage": "https://github.com/LiteOS/LiteOS",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: liteos",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "2140ac4e-3f70-400d-840d-6b1731701dc0",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/liteos/liteos@tag_LiteOS_V200R001C50B021_20180629",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---0e4c0696-d924-41fa-9726-32d7992d73fa"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---17b59419-d920-4047-9c1f-0c2715da50e9"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---2000e09f-c84e-41a8-bd58-1bf5281db941"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---228967cb-ef3a-48fa-aa67-f327be627d05"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---44f90c2d-641e-4bf2-87a6-2d0fc5159368"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---4588fca3-ac7b-4392-8a89-9459254012d8"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---4b022186-32e7-42a5-99d2-9ea5a9302666"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---58cebb0a-bece-4b30-adf5-6a531f75b152"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---7d3f151d-d699-4a28-b134-fdaa86877a7f"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---a71fd9aa-79db-485e-885b-bd3f08e58fa5"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-cf189605-a55e-463d-a813-a0baeb7edd15---e0b961ec-f75d-4c41-a324-ce5125d4cb86"
+    }
+  ]
+}
