@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright 2017-2018, 2021-2023 NXP
+ * Copyright 2017-2018, 2021-2026 NXP
  *
  * Copyright 2014-2016 Freescale Semiconductor, Inc.
  */

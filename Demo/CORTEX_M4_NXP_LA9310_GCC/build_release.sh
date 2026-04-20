@@ -1,6 +1,6 @@
 #!/bin/bash
 #SPDX-License-Identifier: (BSD-3-Clause OR GPL-2.0)
-#Copyright 2022-2025 NXP
+#Copyright 2022-2026 NXP
 set -x
 
 # Initialize our own variables:

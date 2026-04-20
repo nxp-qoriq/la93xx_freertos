@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: BSD-3-Clause */
 
 /*
- * Copyright 2019-2021 NXP
+ * Copyright 2019-2026 NXP
  *
  */
 #ifndef LA9310_DSPI_H

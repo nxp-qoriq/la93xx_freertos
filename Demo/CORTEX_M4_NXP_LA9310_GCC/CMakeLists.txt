@@ -1,5 +1,5 @@
 #SPDX-License-Identifier: BSD-3-Clause
-#Copyright 2017-2025 NXP
+#Copyright 2017-2026 NXP
 
 INCLUDE(CMakeForceCompiler)
 INCLUDE(CMakeDependentOption)

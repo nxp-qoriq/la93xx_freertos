@@ -1,5 +1,9 @@
 /* SPDX-License-Identifier: BSD-3-Clause */
 
+/*
+ * Copyright 2026 NXP
+ */
+
 #include "la9310_i2cAPI.h"
 #include "fsl_dspi.h"
 #include "debug_console.h"

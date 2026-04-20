@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: BSD-3-Clause */
 /*
- * Copyright 2021-2022 NXP
+ * Copyright 2021-2026 NXP
  */
 #include "rfic_vga.h"
 #include "debug_console.h"

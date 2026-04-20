@@ -1,5 +1,9 @@
 /* SPDX-License-Identifier: BSD-3-Clause */
 
+/*
+ * Copyright 2026 NXP
+ */
+
 #ifndef LIMESDR_EEPROM_H
 #define LIMESDR_EEPROM_H
 

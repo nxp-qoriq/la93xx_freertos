@@ -1,5 +1,9 @@
 /* SPDX-License-Identifier: BSD-3-Clause */
 
+/*
+ * Copyright 2026 NXP
+ */
+
 #include "la9310_gpio.h"
 
 static uint32_t ledsOn = 1;

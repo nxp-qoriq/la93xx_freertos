@@ -1,5 +1,9 @@
 /* SPDX-License-Identifier: BSD-3-Clause */
 
+/*
+ * Copyright 2026 NXP
+ */
+
 #include "eeprom.h"
 
 #include "la9310_i2cAPI.h"
