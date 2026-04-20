@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: BSD-3-Clause */
 
 /*
- * Copyright 2021-2022 NXP
+ * Copyright 2021-2026 NXP
  */
 
 #include <fsl_dspi.h>
@@ -613,6 +613,7 @@ void vDspiTest( uint32_t ulTestID,
 
     /* Initialize DSPI Handler*/
     pDspiHandle = pxDspiInit( ( ( 1 << DSPI_CS3 ) | ( 1 << DSPI_CS0 ) ),
+		              DSPI_INPUT_CLK_FREQUENCY,
 			      DSPI_DEFAULT_FREQUENCY );
 
     if( NULL != pDspiHandle )

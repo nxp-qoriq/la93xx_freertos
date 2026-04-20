@@ -1,11 +1,11 @@
 /* SPDX-License-Identifier: BSD-3-Clause */
 
 /*
- * Copyright 2024 NXP
+ * Copyright 2024-2026 NXP
  */
  
 #include "FreeRTOS.h"
-#include "FreeRTOS_CLI.h"
+//#include "FreeRTOS_CLI.h"
 #include "debug_console.h"
 #include "task.h"
 #include "timers.h"

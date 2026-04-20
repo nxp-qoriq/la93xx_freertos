@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: BSD-3-Clause */
 
 /*
- * Copyright 2024-2025 NXP
+ * Copyright 2024-2026 NXP
  */
 
 #include "FreeRTOS.h"
@@ -28,6 +28,9 @@
 #include "../drivers/avi/la9310_avi_ds.h"
 #include "sdr_rf_ctrl.h"
 #include "task_stats.h"
+#ifdef LIME_SDR_MICRO
+    #include "limesdr_micro/limesdr_micro.h"
+#endif
 
 /* VSPA timeouts */
 #define NO_WAIT                 ~0
@@ -1877,6 +1880,11 @@ static void prvProcessRx(struct dfe_msg *msg)
 {
 	int ret = DFE_NO_ERROR;
 
+	if(msg->type==0){
+		log_err("BBDEV IPC receive invalid msg->type = 0\r\n");
+		return;
+	}
+
 	switch (msg->type) {
 	case DFE_IPC_RESET:
 		ipc_host_connected = 0;
@@ -2047,6 +2055,28 @@ static void prvProcessRx(struct dfe_msg *msg)
 	case DFE_TDD_SFN_SLOT_DELTA:
 		vTddApplySfnSlotUpdate(1, msg->payload[0], msg->payload[1]);
 		break;
+#ifdef LIME_SDR_MICRO
+	case DFE_LMS7002M_TX_CH_SET:
+		set_lms7002m_tx_ch_set(msg->payload[0], /* tlms7002m_channel */
+		msg->payload[1]  /* freq_Hz */
+		);
+	break;
+	case DFE_LMS7002M_RX_CH_SET:
+		set_lms7002m_rx_ch_set(msg->payload[0], /* lms7002m_channel */
+		msg->payload[1]  /* freq_Hz */
+		);
+	break;
+	case DFE_LMS7002M_TX_CH_SET_GAIN:
+		set_lms7002m_tx_ch_set_gain(msg->payload[0], /* tlms7002m_channel */
+		msg->payload[1]  /* gain_db */
+		);
+	break;
+	case DFE_LMS7002M_RX_CH_SET_GAIN:
+		set_lms7002m_rx_ch_set_gain(msg->payload[0], /* lms7002m_channel */
+		msg->payload[1]  /* gain_db */
+		);
+	break;
+#endif
 	default:
 		prvSendMsgToHost(msg->type, DFE_INVALID_COMMAND, 0);
 		break;
@@ -2111,6 +2141,8 @@ int vDFEInit(void)
 {
 	struct la9310_hif * pxHif = pLa9310Info->pHif;
 	int ret = 0;
+
+	 PRINTF("vDFEInit\r\n");
 
 	/* set ver field in HIF */
 	pxHif->ver = CM4_DFE_SW_VER;

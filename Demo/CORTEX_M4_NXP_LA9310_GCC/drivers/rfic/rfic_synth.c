@@ -1,8 +1,9 @@
 /* SPDX-License-Identifier: BSD-3-Clause */
 /*
- * Copyright 2022 NXP
+ * Copyright 2022-2026 NXP
  * All rights reserved.
  */
+#include "common.h"
 #include "rfic_synth.h"
 #include "rfic_lmx2582_synth.h"
 #include "rfic_max2870_synth.h"

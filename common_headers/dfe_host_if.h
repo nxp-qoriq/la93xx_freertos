@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: (BSD-3-Clause OR GPL-2.0)
- * Copyright 2024 NXP
+ * Copyright 2024-2026 NXP
  */
 
 #ifndef __DFE_HOST_IF_H__
@@ -13,7 +13,7 @@
 
 enum dfe_host_to_modem_msg_type {
 	/* IPC operations */
-	DFE_IPC_RESET = 0,
+	DFE_IPC_RESET = 1,
 	DFE_IPC_HOST_CONNECT,
 	DFE_IPC_HOST_DISCONNECT,
 	/* DFE App specific */
@@ -49,7 +49,12 @@ enum dfe_host_to_modem_msg_type {
 	DFE_FDD_ALL_PATHS_START,
 	DFE_FDD_ALL_PATHS_STOP,
 	DFE_H2M_MAX_OPS,
-};
+	/* LimeSDR_micro */
+        DFE_LMS7002M_TX_CH_SET,
+        DFE_LMS7002M_RX_CH_SET,
+        DFE_LMS7002M_TX_CH_SET_GAIN,
+        DFE_LMS7002M_RX_CH_SET_GAIN,
+ };
 
 enum dfe_modem_to_host_msg_type {
 	/* FreeRTOS related */

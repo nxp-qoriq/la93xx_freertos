@@ -1,6 +1,6 @@
 #!/bin/bash
 #SPDX-License-Identifier: (BSD-3-Clause OR GPL-2.0)
-#Copyright 2022-2025 NXP
+#Copyright 2022-2026 NXP
 set -x
 
 # Initialize our own variables:
@@ -15,7 +15,7 @@ file_name="la9310.bin"
 show_help()
 {
        echo "Usage: ./$1 -t <target_model> -l <log_level> -b <build_variant> -m <boot_mode> -f <features> -n <file_name>"
-       echo "       target_model = {nlm, sdr, sdr_nxp, sdr_dfe, seeve, nmm}"
+       echo "       target_model = {nlm, sdr, sdr_nxp, sdr_dfe, seeve, nmm, lime_sdr_micro}"
        echo "       log_level = {err, info, dbg, isr, all}"
        echo "       build_variant = {debug, release}"
        echo "       boot_mode = {i2c, pcie}"
@@ -50,7 +50,7 @@ show_help
 exit 0
 fi
 
-if [ "$target_model" != "sdr" -a "$target_model" != "nlm" -a "$target_model" != "sdr_nxp" -a "$target_model" != "sdr_dfe"  -a "$target_model" != "seeve" ]
+if [ "$target_model" != "sdr" -a "$target_model" != "nlm" -a "$target_model" != "sdr_nxp" -a "$target_model" != "sdr_dfe"  -a "$target_model" != "seeve" -a "$target_model" != "lime_sdr_micro" ]
 then
 show_help
 exit 0
@@ -92,6 +92,13 @@ then
 else
 	build_flags=" -DBOARD_SEEVE=OFF $build_flags"
 fi
+if [ "$target_model" = "lime_sdr_micro" ]
+then
+        build_flags=" -DBOARD_LIME_SDR_MICRO=ON $build_flags"
+else
+        build_flags=" -DBOARD_LIME_SDR_MICRO=OFF $build_flags"
+fi
+
 if [ "$target_model" == "sdr_dfe" ];then
 	build_flags=" -DSDR_DFE=ON $build_flags"
 else
@@ -100,6 +107,12 @@ fi
 if [ -n "$file_name" ];then
 	build_flags=" -DFILE_NAME=$file_name $build_flags"
 fi
+
+if [ "$LA9310_HOST_SW_UAPI" == "" ]; then
+       echo "need to define LA9310_HOST_SW_UAPI"
+       exit 0
+fi
+build_flags=" -DLA9310_HOST_SW_UAPI=$LA9310_HOST_SW_UAPI $build_flags"
 
 echo "#######################################################################################################################"
 echo "Building FreeRTOS Image for target_model=$target_model, log_level=$log_level build_variant=$build_variant boot_mode=$boot_mode features=$features#"

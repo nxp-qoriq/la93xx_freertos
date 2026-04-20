@@ -1,11 +1,12 @@
 /* SPDX-License-Identifier: BSD-3-Clause */
 /*
- * Copyright 2022-2023 NXP
+ * Copyright 2022-2026 NXP
  * All rights reserved.
  */
 #include "rfic_synth.h"
 #include "rfic_max2870_synth.h"
 #include "math.h"
+#include "debug_console.h"
 
 /* Default freq is 751 MHz */
 uint32_t Rficmax2870InitReg_u[ ] = {

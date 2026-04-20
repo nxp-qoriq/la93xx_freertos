@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: BSD-3-Clause */
 
 /*
- * Copyright 2017-2025 NXP
+ * Copyright 2017-2026 NXP
  */
 
 #include "FreeRTOS.h"
@@ -41,6 +41,11 @@
 #ifdef LA9310_DFE_APP
     #include "dfe_app.h"
 #endif
+
+#ifdef LIME_SDR_MICRO
+    #include "limesdr_micro/limesdr_micro.h"
+#endif
+
 #ifdef LA9310_ENABLE_COMMAND_LINE
     #include "UARTCommandConsole.h"
     #define mainUART_COMMAND_CONSOLE_STACK_SIZE       ( configMINIMAL_STACK_SIZE * 2 )
@@ -61,6 +66,7 @@
  * 1 in FreeRTOSConfig.h. */
     char cOutputBuffer[ configCOMMAND_INT_MAX_OUTPUT_SIZE ] = { 0 };
 #endif
+
 
 uint32_t ulMemLogIndex;
 struct la9310_info * pLa9310Info;
@@ -216,6 +222,11 @@ int iLa9310HostPreInit( struct la9310_info * pLa9310Info )
 
     vVSPAMboxInit();
 
+    // I2C already initialized in vBoardEarlyInit()
+#ifdef LIME_SDR_MICRO
+    if (initialize_lms7002m_clock_generator())
+        log_err( "Failed to configure LMS7002M clock\n");
+#endif
 out:
     return irc;
 }
@@ -355,7 +366,7 @@ int iInitHandler ( void )
 
     ulMemLogIndex = 0;
 
-#if !defined(LA9310_DFE_APP) && !defined(SDR) && !defined(SEEVE)
+#if !defined(LA9310_DFE_APP) && !defined(SDR) && !defined(SEEVE) && !defined(LIME_SDR_MICRO)
     /* Let PhyTimer control RFCTL[] GPIOs  */
     iGpioInitRFIC();
 #endif
@@ -395,7 +406,7 @@ int iInitHandler ( void )
         goto out;
     }
 
-
+#ifndef LIME_SDR_MICRO
     pxContext = pxSyncTimingDeviceInit();
 #if LA9310_UPGRADE_TIMESYNC_FW
     if( lSyncTimingDeviceUpgradeFirmware( pxContext ) )
@@ -405,6 +416,7 @@ int iInitHandler ( void )
     }
 #else
     ( void ) pxContext;
+#endif
 #endif
     /*Till Here system is running at 100 Mhz*/
     vLa9310_do_handshake( pLa9310Info );

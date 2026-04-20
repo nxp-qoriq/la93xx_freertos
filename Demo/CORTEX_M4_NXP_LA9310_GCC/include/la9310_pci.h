@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright 2017-2018, 2021-2023 NXP
+ * Copyright 2017-2018, 2021-2026 NXP
  *
  * Copyright 2014-2016 Freescale Semiconductor, Inc.
  */
@@ -8,6 +8,7 @@
 #ifndef __LA9310_PCI_H
 #define __LA9310_PCI_H
 
+#include <stdint.h>
 #include "config.h"
 #include <la9310_pci_def.h>
 
